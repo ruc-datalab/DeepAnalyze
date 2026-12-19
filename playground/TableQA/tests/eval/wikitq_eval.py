@@ -41,7 +41,7 @@ def extract_predicted_answer(model_answer):
     if answer_tag_match:
         model_answer = answer_tag_match[-1].strip()
 
-        return model_answer.split("Answer:")[-1].strip(".").strip()
+        return model_answer.split("Answer:")[-1].strip().rstrip(".").strip()
         # if 'Answer:' in model_answer:
         #     match = re.findall(r'Answer:\s*(.+?)(?:\n|$|\.|")', model_answer)
         #     if match:
@@ -49,7 +49,7 @@ def extract_predicted_answer(model_answer):
         # else:
         #     return model_answer.strip() if model_answer else None
     else:
-        match = re.search(r'Answer:\s*(.+?)(?:\n|$|\.|")', model_answer)
+        match = re.search(r'Answer:\s*(.+?)(?:\n|$|\.(?!\d)|")', model_answer)
         if match:
             return match.group(1).strip()
 
